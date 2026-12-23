@@ -71,6 +71,10 @@ run_tests(Opts) ->
     ok = escriptize_tests:run(Opts),
     io:put_chars("\n"),
 
+    io:put_chars("dialyzer_tests: "),
+    ok = dialyzer_tests:run(Opts),
+    io:put_chars("\n"),
+
     ok.
 
 make_path(Elements) ->
