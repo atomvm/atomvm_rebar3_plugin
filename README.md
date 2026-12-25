@@ -564,6 +564,19 @@ Options available from the command line, or rebar3.conf are:
 | `plt_location` | `string()` \| `binary()` | build profile base directory | Location of application PLT |
 | `plt_prefix` | `string()` | application name | The base name of the application plt |
 | `atomvm_root` | `string()` \| `binary()` | detected | If the `atomvm` launcher script is in PATH this will be detected automatically, otherwise specify the atomvm base directory containing the atomvm libraries |
+| `libraries` | `string()` \| `binary()` \| `[atom()]` | all installed libraries | The AtomVM libraries to build the base PLT from, comma-separated, in order of precedence |
+
+The base PLT is built from the beams of every AtomVM library found under `atomvm_root`, be it an
+installation prefix, its `lib/atomvm` directory, or a build directory. Where several versions of a
+library are installed (this can happen with the cmake install target, it does not currently remove
+old library versions when installing an updated version), the version matching the AtomVM binary is
+used. Where several libraries provide the same module, as the platform libraries do for `gpio`,
+the first of them by name is used; list the `libraries` to choose another, for instance `avm_rp2`
+ahead of `avm_esp32`:
+
+```erlang
+    {atomvm_rebar3_plugin, [{dialyzer, [{libraries, [estdlib, eavmlib, avm_network, avm_rp2]}]}]}.
+```
 
 ### The `version` task
 
